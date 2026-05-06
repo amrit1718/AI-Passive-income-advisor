@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Passive Income Advisor</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Manrope', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              surface: '#f7f9fb',
+              primary: '#2e6862',
+              primaryContainer: '#6fa8a1',
+              secondary: '#406370',
+              accentPurple: '#B2A4FF',
+              accentPeach: '#FFB4B4',
+              accentLime: '#C1E1C1',
+              bg: '#f8fafc',
+              text: '#191c1e',
+              textMuted: '#404947'
+            }
+          },
+          boxShadow: {
+            'glass': '0 40px 40px -20px rgba(47, 79, 90, 0.08)',
+            'glass-sm': '0 10px 25px -5px rgba(0,0,0,0.05)',
+            'btn': '0 10px 20px -10px rgba(46, 104, 98, 0.5)'
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased min-h-screen pb-20 relative">
+
+  <!-- Background decorations for true glassmorphism -->
+  <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-brand-primaryContainer/10 blur-3xl"></div>
+    <div class="absolute bottom-[-10%] right-[-5%] w-[30%] h-[40%] rounded-full bg-brand-accentPurple/10 blur-3xl"></div>
+  </div>
+
+  <header class="sticky top-0 z-50 bg-white/60 backdrop-blur-xl border-b border-white/40 shadow-sm flex justify-between items-center px-8 py-5">
+    <h1 class="text-2xl font-bold text-brand-primary tracking-tight">AI Passive Income Advisor</h1>
+    <button class="bg-white/40 backdrop-blur-md border border-white/60 text-brand-primary font-semibold px-5 py-2 rounded-lg hover:scale-105 hover:bg-white/60 transition-all duration-300">
+      Log In
+    </button>
+  </header>
+
+  <main class="max-w-[1280px] mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Left Column: User Input -->
+      <section class="lg:col-span-4">
+        <div class="bg-white/60 backdrop-blur-2xl border border-white/50 shadow-glass rounded-[24px] p-8">
+          <h2 class="text-2xl font-bold text-brand-secondary mb-6">Your Profile</h2>
+          
+          <form id="profileForm" class="flex flex-col gap-6">
+            
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-bold text-brand-textMuted uppercase tracking-wider">Monthly Investment ($)</label>
+              <input type="number" id="monthlyInvestment" required value="500" 
+                     class="w-full bg-white/70 border border-white/80 shadow-sm rounded-xl px-4 py-3 text-brand-text font-medium focus:outline-none focus:ring-2 focus:ring-brand-primaryContainer transition-all">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-bold text-brand-textMuted uppercase tracking-wider">Target Passive Income ($)</label>
+              <input type="number" id="targetIncome" required value="2000" 
+                     class="w-full bg-white/70 border border-white/80 shadow-sm rounded-xl px-4 py-3 text-brand-text font-medium focus:outline-none focus:ring-2 focus:ring-brand-primaryContainer transition-all">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-bold text-brand-textMuted uppercase tracking-wider">Risk Tolerance</label>
+              <select id="riskTolerance" class="w-full bg-white/70 border border-white/80 shadow-sm rounded-xl px-4 py-3 text-brand-text font-medium focus:outline-none focus:ring-2 focus:ring-brand-primaryContainer transition-all appearance-none cursor-pointer">
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-bold text-brand-textMuted uppercase tracking-wider">Duration (Months)</label>
+              <input type="number" id="investmentDuration" required value="60" 
+                     class="w-full bg-white/70 border border-white/80 shadow-sm rounded-xl px-4 py-3 text-brand-text font-medium focus:outline-none focus:ring-2 focus:ring-brand-primaryContainer transition-all">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="text-xs font-bold text-brand-textMuted uppercase tracking-wider">Preferred Types</label>
+              <select id="preferredTypes" multiple class="custom-scrollbar w-full bg-white/70 border border-white/80 shadow-sm rounded-xl px-4 py-3 text-brand-text font-medium h-32 focus:outline-none focus:ring-2 focus:ring-brand-primaryContainer transition-all">
+                <option value="Stocks" selected>Dividend Stocks</option>
+                <option value="Crypto">Crypto Staking</option>
+                <option value="Real Estate" selected>Real Estate (REITs)</option>
+                <option value="Digital Products">Digital Products</option>
+                <option value="Bonds">Bonds/CDs</option>
+              </select>
+              <small class="text-xs text-brand-textMuted">Hold Ctrl/Cmd to select multiple</small>
+            </div>
+
+            <button type="submit" id="submitBtn" class="mt-4 bg-gradient-to-br from-brand-primary to-brand-primaryContainer text-white font-bold text-lg py-4 px-6 rounded-xl shadow-btn hover:scale-[1.02] hover:shadow-lg transition-all duration-300 disabled:opacity-70 disabled:hover:scale-100 flex justify-center items-center gap-2">
+              Generate Strategies
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Right Column: Results -->
+      <section class="lg:col-span-8 flex flex-col gap-8">
+        
+        <!-- Chart -->
+        <div id="chartWrapper" class="bg-white/60 backdrop-blur-2xl border border-white/50 shadow-glass rounded-[24px] p-8 hidden">
+          <h2 class="text-2xl font-bold text-brand-secondary mb-6">Growth Trajectory</h2>
+          <canvas id="growthChart"></canvas>
+        </div>
+
+        <!-- Recommendations -->
+        <div>
+          <h2 class="text-2xl font-bold text-brand-secondary mb-6">Recommended Strategies</h2>
+          
+          <!-- Loading -->
+          <div id="loadingIndicator" class="hidden bg-white/60 backdrop-blur-2xl border border-white/50 shadow-glass rounded-[24px] p-16 flex flex-col items-center justify-center">
+            <div class="w-12 h-12 border-4 border-brand-primaryContainer border-t-brand-primary rounded-full animate-spin mb-4"></div>
+            <p class="text-brand-textMuted font-medium">Analyzing your profile and generating personalized strategies...</p>
+          </div>
+
+          <!-- Empty State -->
+          <div id="emptyState" class="bg-white/60 backdrop-blur-2xl border border-white/50 shadow-glass rounded-[24px] p-16 text-center">
+            <p class="text-brand-textMuted font-medium text-lg">Fill out the form on the left to get your personalized passive income strategies.</p>
+          </div>
+
+          <!-- Grid -->
+          <div id="recommendationsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Chatbot -->
+  <div class="fixed bottom-8 right-8 z-50">
+    <button id="chatbotToggle" class="w-16 h-16 rounded-full bg-brand-primary text-white shadow-xl hover:scale-110 transition-transform duration-300 flex items-center justify-center text-2xl">
+      <i class="fa-solid fa-message"></i>
+    </button>
+
+    <div id="chatbotWindow" class="hidden absolute bottom-0 right-0 w-[380px] h-[550px] bg-white/80 backdrop-blur-2xl border border-white/60 shadow-2xl rounded-2xl flex flex-col overflow-hidden origin-bottom-right transition-all">
+      <div class="bg-brand-primary text-white p-4 flex justify-between items-center">
+        <h3 class="font-bold">AI Assistant</h3>
+        <button id="chatbotClose" class="text-white/80 hover:text-white transition-colors">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+      
+      <div id="chatbotMessages" class="flex-1 p-5 overflow-y-auto flex flex-col gap-4 custom-scrollbar">
+        <div class="max-w-[85%] bg-white border border-brand-primary/10 shadow-sm text-brand-text p-3 rounded-2xl rounded-tl-sm text-sm self-start">
+          Hi! I am your AI financial assistant. Ask me anything about passive income or your personalized strategies.
+        </div>
+      </div>
+
+      <div class="p-3 bg-white/50 border-t border-white/60">
+        <form id="chatbotForm" class="flex gap-2 relative">
+          <input type="text" id="chatbotInput" placeholder="Ask me anything..." autocomplete="off" class="flex-1 bg-white border border-gray-200 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary shadow-inner" />
+          <button type="submit" id="chatbotSend" class="bg-brand-primary text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-brand-primaryContainer transition-colors shadow-md">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

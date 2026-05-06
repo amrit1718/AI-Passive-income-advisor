@@ -1,0 +1,15 @@
+{
+  "name": "ai-passive-income-advisor",
+  "version": "2.0.0",
+  "description": "AI-powered passive income strategy advisor",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:backend\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "start": "concurrently \"npm run dev:client\" \"npm run dev:backend\"",
+    "install:all": "npm install && cd client && npm install && cd ../backend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
